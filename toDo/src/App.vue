@@ -1,12 +1,13 @@
 <script setup>
+// ✅ Import necessary Vue functions
 import { ref, watch, onMounted } from 'vue';
 
 const inputTask = ref(''); // Task Input Field
 const inputPriority = ref(false); // Task Priority Field
 const tasks = ref([]); // List of Tasks
-const editing = ref(false); // Editing State
+const editing = ref(false); //Editing State
 
-
+// ✅ Add new task function
 const addTask = () => {
   tasks.value.push({
     id: tasks.value.length + 1,
@@ -18,17 +19,19 @@ const addTask = () => {
   inputPriority.value = false;
 };
 
+// ✅ Toggle editing state
 const doEdit = (e) => {
   editing.value = e;
   inputTask.value = '';
   inputPriority.value = false;
 };
 
+// ✅ Toggle task completed status
 const toggleCompleted = (task) => {
   task.completed = !task.completed;
 };
 
- // ✅ Load saved tasks on mount
+// ✅ Load saved tasks on mount
   onMounted(() => {
     const savedTasks = localStorage.getItem('tasks')
     if (savedTasks) {
@@ -50,29 +53,32 @@ const toggleCompleted = (task) => {
 const deleteTask = (id) => {
   tasks.value = tasks.value.filter(task => task.id !== id);
 };
-
 </script>
 
 <template>
+  <div class="app">
+
   <h1>My To-Do List</h1>
  
+  <!-- Form to add new task-->
   <form @submit.prevent="addTask()">
     <div v-if="editing" class="form-group">
     <!-- Task Input Field-->
     <input v-model="inputTask" type="text" placeholder="Add a new task" />
     <!-- Task Priority Field-->
-    <lable for="Priority">Priority</lable>
+    <label for="Priority">Priority</label>
     <input v-model="inputPriority" type="checkbox" name="Priority"/>
-
     <!-- Task Button-->
     <button type="submit">Add to list</button>
     </div>    
   </form>
 
+   <!-- Add/Cancel Button-->
     <div>
       <button class="btncancel" v-if="editing" @click="doEdit(false)">Cancel</button> 
       <button class="addBtn"  v-else @click="doEdit(true)">Add New Task</button>
     </div>
+
 <br/>
 <br/>
   <!-- List-->
@@ -81,7 +87,7 @@ const deleteTask = (id) => {
     :key="task.id"
     class="cursor-pointer"
     :class="[{ strikethrough: task.completed }, { priority1: task.inputPriority }]"
-    @click="toggleCompleted(true)"
+    @click="toggleCompleted(task)"
     >
       {{ task.inputTask}} - Priority: {{ task.inputPriority ? 'High': 'Low' }}
 
@@ -89,6 +95,7 @@ const deleteTask = (id) => {
     </li>
    </ul>
 
+  </div>
 </template>
 
 <style scoped>
@@ -124,8 +131,6 @@ input[type="text"] {
   left: 900px;
   
 }
-
-
 button {
   padding: 10px 15px;
   background-color: #28a745;
@@ -135,7 +140,6 @@ button {
   margin-left: 10px;
   border-radius: 5px;
 }
-
 .addBtn{
 position: absolute;
 left: 970px;
@@ -169,27 +173,24 @@ li button {
   height: 27px;
   line-height: 10px;
 }
-
 .empDeleteBtn {
   font-weight: bold;
   color: rgb(80, 68, 68);
   font-size: 15px;  
 }
-
 .strikethrough {
   text-decoration: line-through red 2px;
   
 } 
-
 .cursor-pointer {
   cursor: pointer;
 }
-
 .priority1 {
   font-weight: bold;
   color: rgb(65, 138, 187);
   background-color: rgb(202, 234, 250);
 }
-
-
 </style>
+
+
+<!--THE END, Thanks for reading-->
