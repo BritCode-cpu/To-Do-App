@@ -91,7 +91,7 @@ const deleteTask = (id) => {
     >
       {{ task.inputTask}} - Priority: {{ task.inputPriority ? 'High': 'Low' }}
 
-      <button @click="deleteTask(task.id)" class="deleteBtn"><span class="empDeleteBtn">X</span></button>
+      <span @click="deleteTask(task.id)" class="deleteBtn">X</span>
     </li>
    </ul>
 
@@ -101,7 +101,8 @@ const deleteTask = (id) => {
 <style scoped>
 
 * {
-  font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif; 
+  box-sizing: border-box;
 }
 
 h1 {
@@ -166,18 +167,25 @@ li {
   font-weight: bold;
 }
 
-li button {
+span {
   float: right;
-  margin-top: -5px;
-  width: 30px;
-  height: 27px;
-  line-height: 10px;
-}
-.empDeleteBtn {
+  text-align: center;
+  color: rgb(19, 27, 95);
   font-weight: bold;
-  color: rgb(80, 68, 68);
-  font-size: 15px;  
+  font-size: 20px;
+  background-color: #f2f2f5;;
+  border-radius: 2px;
+  width: 20px;
+  cursor: pointer;
+  height: 20px;
+  width: 20px
 }
+
+span:hover {
+  background-color: #dba237;
+  transform: scale(1.1); /* increases size by 10% */
+}
+
 .strikethrough {
   text-decoration: line-through red 2px;
   
